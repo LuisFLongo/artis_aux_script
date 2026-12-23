@@ -14,7 +14,6 @@ Each script starts with a comment that gives its usage and options.
 | `setup/activate.sh` | loads that toolchain (`install_toolchain.sh` copies it beside the environment) |
 | `setup/build_atomic_data.sh` | clones artisatomic, downloads the CMFGEN, Japan-Lithuania, Floers+25 and Kurucz data, builds the r-process database (85 elements, 346 ions, 55 million lines) |
 | `model/tracers2artis.py` | ARTIS `model.txt` from tracer trajectories and their WinNet runs |
-| `model/blh_1h_two_step/` | the earlier two-step version that made the BLH 1 h model |
 | `model/mock_model.py` | an analytic 3D mock model for tests |
 | `run/prepare_run.sh` | makes a run folder: options from an ARTIS preset, `input.txt`, links to code and atomic data |
 | `run/run_local.sh` | workstation run, detached from the terminal; new, first N timesteps, or continue |
