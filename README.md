@@ -12,7 +12,7 @@ Each script starts with a comment that gives its usage and options.
 |---|---|
 | `setup/install_toolchain.sh` | gcc 16, Open MPI 5, zstd via micromamba into `~/enviroments/artis_env`; `--with-python` adds Python 3.13 with artistools, matplotlib, h5py |
 | `setup/activate.sh` | loads that toolchain (`install_toolchain.sh` copies it beside the environment) |
-| `setup/build_atomic_data.sh` | clones artisatomic, downloads the CMFGEN, Japan-Lithuania, Floers+25 and Kurucz data, builds the r-process database (85 elements, 346 ions, 55 million lines) |
+| `setup/build_atomic_data.sh` | clones artisatomic, downloads the CMFGEN, Japan-Lithuania, Floers+25 and Kurucz data, builds the r-process database (85 elements, 346 ions, 55 million lines); `--mons` builds a second database that adds the Mons lanthanides V-VII (391 ions, roughly 780 million more lines) |
 | `model/tracers2artis.py` | ARTIS `model.txt` from tracer trajectories and their WinNet runs |
 | `model/mock_model.py` | an analytic 3D mock model for tests |
 | `run/prepare_run.sh` | makes a run folder: options from an ARTIS preset, `input.txt`, links to code and atomic data |
@@ -68,3 +68,7 @@ python plot/plot_run_spectra.py ~/runs/myrun --bins 100
 `install_toolchain.sh`, the download half of `build_atomic_data.sh`, and the two Slurm job scripts have not been run
 end to end as they are here. Their steps were run by hand, and the database build was reproduced bit for bit from
 the downloaded data.
+
+The `--mons` build has never finished anywhere: two workstation attempts stopped partway with no error in the log.
+Its download step (with continuation) and its ion selection were tested; the output size and the memory of an ARTIS
+run with that database are estimates.
