@@ -21,6 +21,7 @@ Each script starts with a comment that gives its usage and options.
 | `run/status.sh` | timestep, phase and expected end of a run, from its logs |
 | `plot/plot_run.py` | energy budget, temperature by shell, cells at a temperature limit |
 | `plot/plot_run_spectra.py` | spectra in time windows from the escaped packets, with the Monte Carlo noise |
+| `plot/plot_artis.py` | one figure per quantity (light curve, deposition, spectra, emitting ions, photometry, plasma state, ion stages, viewing angles, last-interaction velocity, input model); several run folders are compared in each figure |
 
 ## From nothing to a run
 
@@ -52,6 +53,8 @@ and afterwards:
 ```sh
 python plot/plot_run.py ~/runs/myrun
 python plot/plot_run_spectra.py ~/runs/myrun --bins 100
+python plot/plot_artis.py ~/runs/myrun --all                                  # every figure, into ~/runs/myrun/plots
+python plot/plot_artis.py ~/runs/a ~/runs/b --names "model A" "model B" -spectra -emission
 ```
 
 ## Measured on the BLH 1 h model (1112 cells, full line list, 3 ranks on a 12-core workstation)
