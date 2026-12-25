@@ -37,7 +37,11 @@ print("escaped light packets", len(p), " arrival time range [d]", tarr.min(), ta
 
 # light curve from the packets, in the time bins of light_curve.out, to compare with that file
 lcfile = np.loadtxt(io.StringIO(subprocess.run(["zstd", "-dc", str(run / "light_curve.out.zst")], capture_output=True, text=True, check=True).stdout))
-tmid = lcfile[:, 0]; edges_t = np.concatenate([[0.1], np.sqrt(tmid[1:] * tmid[:-1]), [20.0]])
+nt = len(lcfile) if np.all(np.diff(lcfile[:, 0]) > 0) else int(np.argmax(np.diff(lcfile[:, 0]) <= 0)) + 1
+lcfile = lcfile[:nt]  # some ARTIS versions append a second (comoving-frame) block with the same times
+tmid = lcfile[:, 0]; inner = np.sqrt(tmid[1:] * tmid[:-1])
+# the outer edges continue the logarithmic time grid of the run, whatever its start and end time
+edges_t = np.concatenate([[tmid[0] ** 2 / inner[0]], inner, [tmid[-1] ** 2 / inner[-1]]])
 lum = np.histogram(tarr, edges_t, weights=e)[0] / (np.diff(edges_t) * DAY) / LSUN
 for t, l1, l2 in zip(tmid, lum, lcfile[:, 1]):
     print(f"  {t:7.3f} d   from packets {l1:9.3e}   light_curve.out {l2:9.3e} Lsun")
